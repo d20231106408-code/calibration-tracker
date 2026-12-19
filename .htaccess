@@ -1,0 +1,20 @@
+# Front controller: send every request that is not a real file to index.php
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Block direct web access to internal folders
+    RewriteRule ^(app|config|database|views)(/|$) - [F,L]
+
+    # Serve existing files (CSS/JS/images) directly
+    RewriteCond %{REQUEST_FILENAME} -f
+    RewriteRule ^ - [L]
+
+    # Everything else goes to the router
+    RewriteRule ^ index.php [QSA,L]
+</IfModule>
+
+<FilesMatch "\.(sql|md|log)$">
+    Require all denied
+</FilesMatch>
